@@ -97,7 +97,7 @@ jobs:
         run: |
           IMAGE="${{ steps.meta.outputs.image }}"
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker build --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" -t "$IMAGE" .
+          docker build --provenance=false --sbom=false --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" -t "$IMAGE" .
           docker push "$IMAGE"
 
   deploy-staging:
