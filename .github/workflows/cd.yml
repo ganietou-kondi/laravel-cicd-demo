@@ -144,7 +144,7 @@ jobs:
 
   deploy-production:
     name: Déploiement production
-    needs: deploy-staging
+    needs: [deploy-staging, build]
     runs-on: ubuntu-latest
     environment:
       name: production
